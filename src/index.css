@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0b0c0e;
+  --color-panel: #111214;
+  --color-raised: #17181b;
+  --color-hover: #1d1f23;
+  --color-line: #26282d;
+  --color-line-strong: #353840;
+  --color-ink: #eceef1;
+  --color-sub: #b4b8c0;
+  --color-muted: #858a94;
+  --color-accent: #3987e5;
+  --color-accent-strong: #2a6fc4;
+  --color-good: #3fb97c;
+  --color-warn: #e0a63b;
+  --color-bad: #ef5f5f;
+  --font-sans: Inter, "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
+}
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+::selection { background: rgb(57 135 229 / 0.35); }
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-thumb { background: #2b2e34; border-radius: 9px; border: 2px solid transparent; background-clip: content-box; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+.field {
+  width: 100%;
+  background: var(--color-bg);
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: var(--color-ink);
+  outline: none;
+}
+.field:focus { border-color: var(--color-accent); }
+.field::placeholder { color: #5f646e; }
+@media (max-width: 640px) { .field { font-size: 16px; padding: 8px 10px; } }
+
+.print-sheet { display: none; }
+@media print {
+  @page { margin: 16mm; }
+  html, body { background: #fff !important; color: #111 !important; height: auto !important; }
+  body > #root, body > .overlay { display: none !important; }
+  .print-sheet {
+    display: block !important;
+    white-space: pre-wrap;
+    font: 11pt/1.55 Georgia, "Times New Roman", serif;
+    color: #111;
+  }
+}
